@@ -1,0 +1,123 @@
+<!-- 
+ Projektname: BioLaden Shop - ÖkoMarkt Hamburg
+ Auftragnehmer: Mahran Eddin Alghunim, Sebastian Esterlein 
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <%- include('partials/head_common') %>
+    <title>BioLaden Shop - ÖkoMarkt Hamburg</title>
+    <!-- NO EXTERNAL CDNS ALLOWED -->
+    <script>
+        (function() {
+            const role = sessionStorage.getItem('auth_role');
+            if (role === 'admin') {
+                window.location.replace('/admin');
+            }
+        })();
+    </script>
+    <script src="/js/cart.js"></script>
+</head>
+<body>
+
+
+    <%- include('partials/header') %>
+
+    <div class="container">
+        <!-- Startseite / Deckblatt -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Die Natur auf ihren Tisch</h2>
+                <p>Erleben Sie die frischesten Bio-Produkte direkt von regionalen Bauernhöfen aus der Umgebung Hamburgs. Qualität, die Sie schmecken können.</p>
+                <div style="display: flex; justify-content: center; margin-top: 2rem;">
+                    <button class="btn btn-amazon" onclick="document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth' });" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                        Jetzt Einkaufen
+                    </button>
+                </div>
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Regionale Erzeuger
+                    </div>
+                    <div class="trust-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Frische Produkte
+                    </div>
+                    <div class="trust-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Nachhaltig
+                    </div>
+                    <div class="trust-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Schnelle Lieferung
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Preferences -->
+        <div class="filters-wrapper">
+            <div class="filters-card" style="flex-wrap: wrap;">
+                <div class="search-input-wrapper" style="flex: 1; min-width: 250px;">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="searchInput" placeholder="Wonach suchen Sie heute?" onkeyup="fetchProducts(1)">
+                </div>
+                
+                <div class="select-wrapper" style="min-width: 150px; background: var(--input-bg); border-radius: 20px; border: 2px solid var(--input-border);">
+                    <select id="categorySelect" onchange="fetchProducts(1)" style="width: 100%; height: 64px; background: transparent; border: none; padding: 0 3rem 0 1rem; font-size: 1rem; color: var(--text-main); font-weight: 600; cursor: pointer; outline: none; appearance: none;">
+                        <option value="">Alle Kategorien</option>
+                        <option value="Gemüse">Gemüse</option>
+                        <option value="Obst">Obst</option>
+                        <option value="Frischeprodukte">Frischeprodukte</option>
+                        <option value="Molkereiprodukte">Molkereiprodukte</option>
+                        <option value="Naturkost">Naturkost</option>
+                        <option value="Backwaren">Backwaren</option>
+                    </select>
+                    <svg class="select-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted);" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+
+                <div class="select-wrapper" style="min-width: 150px; background: var(--input-bg); border-radius: 20px; border: 2px solid var(--input-border);">
+                    <select id="sortSelect" onchange="fetchProducts(1)" style="width: 100%; height: 64px; background: transparent; border: none; padding: 0 3rem 0 1rem; font-size: 1rem; color: var(--text-main); font-weight: 600; cursor: pointer; outline: none; appearance: none;">
+                        <option value="">Sortierung (Standard)</option>
+                        <option value="price_asc">Preis: aufsteigend</option>
+                        <option value="price_desc">Preis: absteigend</option>
+                        <option value="name_asc">Name: A-Z</option>
+                        <option value="name_desc">Name: Z-A</option>
+                    </select>
+                    <svg class="select-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted);" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+
+                <div class="filters-actions" style="min-width: 150px; flex-shrink: 0;">
+                    <button onclick="document.getElementById('searchInput').value=''; document.getElementById('categorySelect').value=''; document.getElementById('sortSelect').value=''; fetchProducts(1);" class="btn-pill" style="height: 64px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        Filter löschen
+                    </button>
+                    <!-- Removing limit select out of space constraint, or keep it inside below grid -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="product-grid" id="productGrid">
+            <!-- Produkten werden via JavaScript API Request geladen -->
+        </div>
+
+        <div class="pagination" style="justify-content: space-between; align-items: center;">
+            <div id="pageInfo" style="font-size: 0.875rem; color: var(--primary-alpha-60); font-weight: 600;">
+                Seite 1 von 1
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn" id="prevPageBtn" onclick="prevPage()" style="display:none;">Vorherige Seite</button>
+                <button class="btn" id="nextPageBtn" onclick="nextPage()" style="display:none;">Nächste Seite</button>
+            </div>
+        </div>
+
+        <!-- Mini Cart Sidebar -->
+        <%- include('partials/minicart') %>
+
+    </div>
+
+    <script src="/js/index.js"></script>
+    <%- include('partials/toast') %>
+</body>
+</html>

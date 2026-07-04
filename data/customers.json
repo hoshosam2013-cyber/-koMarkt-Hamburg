@@ -1,0 +1,46 @@
+[
+  {
+    "email": "admin@oekomarkt.de",
+    "passwordHash": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+    "name": "Admin",
+    "role": "admin",
+    "orders": [],
+    "createdAt": "2026-06-22T13:50:48.595Z"
+  },
+  {
+    "email": "kunde@gmail.com",
+    "name": "kunde",
+    "passwordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "role": "customer",
+    "orders": [
+      {
+        "id": 1782136308662,
+        "items": [
+          {
+            "id": 12,
+            "name": "Bio-Joghurt",
+            "price": 1.99,
+            "quantity": 1,
+            "unitType": "piece",
+            "unitName": "Becher"
+          }
+        ],
+        "paymentMethod": "ueberweisung",
+        "notes": "Lieferung an: 1 1\n",
+        "deliveryWindow": "Vormittag (08:00 - 12:00)",
+        "total": "1.99",
+        "status": "in_bearbeitung",
+        "date": "2026-06-22T13:51:48.663Z"
+      }
+    ],
+    "createdAt": "2026-06-22T13:50:48.597Z"
+  },
+  {
+    "email": "hussam",
+    "name": "kunde",
+    "passwordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "role": "customer",
+    "orders": [],
+    "createdAt": "2026-07-04T09:21:17.989Z"
+  }
+]

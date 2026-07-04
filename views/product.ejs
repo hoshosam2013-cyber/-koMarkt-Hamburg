@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <%- include('partials/head_common') %>
+    <title><%= product.name %> - ÖkoMarkt Hamburg</title>
+    <script>
+        (function() {
+            const role = sessionStorage.getItem('auth_role');
+            if (role === 'admin') {
+                window.location.replace('/admin');
+            }
+        })();
+    </script>
+    <script src="/js/cart.js"></script>
+    <link rel="stylesheet" href="/css/product.css">
+</head>
+<body>
+
+    <%- include('partials/header') %>
+
+    <a href="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Zurück zum Sortiment
+    </a>
+
+    <div class="product-page-container">
+        <!-- Image Section -->
+        <div class="product-image-container">
+            <img src="<%= product.image %>" alt="<%= product.name %>" id="mainProdImage" />
+            
+            <% 
+               let allImages = [product.image];
+               if (product.extraImages && product.extraImages.length > 0) {
+                   allImages = allImages.concat(product.extraImages);
+               }
+            %>
+            <% if (allImages.length > 1) { %>
+            <div style="display: flex; gap: 10px; margin-top: 15px; overflow-x: auto; padding-bottom: 5px;">
+                <% allImages.forEach((img, idx) => { %>
+                    <img src="<%= img %>" alt="Bild <%= idx+1 %>" onclick="changeMainImage(this)" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--primary-color)'" onmouseout="this.style.borderColor='transparent'">
+                <% }) %>
+            </div>
+            <% } %>
+        </div>
+
+        <!-- Details Section -->
+        <div class="product-details">
+            <h1 class="product-title"><%= product.name %></h1>
+            <div style="color: #FFB300; font-size: 1rem; margin-bottom: 10px;">
+                ★★★★★ <span style="font-size:0.85rem; color:var(--text-muted); margin-left:5px;">(<%= product.reviewCount || 12 %> Bewertungen)</span>
+            </div>
+            
+            <div class="product-divider"></div>
+            
+            <div class="product-price-large">
+                <span><%= parseFloat(product.price).toFixed(2).replace('.', ',') %></span><span class="product-price-currency">€ <span style="font-size: 1rem; color: var(--text-muted);">/ <%= product.unitName || 'Einheit' %></span></span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: -0.5rem; margin-bottom: 15px;">Preis inkl. MwSt.</div>
+            
+            <div style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 20px;">
+                <strong>Herkunft:</strong> <%= product.origin || 'Deutschland' %>
+            </div>
+
+            <div class="product-divider"></div>
+            
+            <div>
+                <strong>Details zum Produkt:</strong>
+                <p class="product-description-full">
+                    <%= product.descriptionLong || product.description %>
+                </p>
+                
+                <div style="margin-top: 15px;">
+                    <strong>Aufbewahrung:</strong>
+                    <p style="margin: 5px 0 15px 0; font-size: 0.95rem; color: var(--text-muted);"><%= product.storage || 'Kühl und dunkel lagern.' %></p>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <strong>Nährwerte (pro 100g):</strong>
+                    <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: var(--text-muted);"><%= product.nutrition || 'Keine Angaben verfügbar.' %></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buy Box Section -->
+        <div class="product-buy-box">
+            <div class="product-price-large" style="font-size: 1.5rem; margin-bottom: 15px;">
+                <span><%= parseFloat(product.price).toFixed(2).replace('.', ',') %></span><span class="product-price-currency">€ <span style="font-size: 1rem; color: var(--text-muted);">/ <%= product.unitName || 'Einheit' %></span></span>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <% if(product.available && product.stock > 0) { %>
+                    <span class="stock-status in-stock">Auf Lager.</span>
+                <% } else { %>
+                    <span class="stock-status out-of-stock">Derzeit nicht verfügbar.</span>
+                <% } %>
+            </div>
+
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                    <label for="quantitySelect" style="font-size: 0.95rem; color: #4A4A4A; font-weight: bold;">Ausgewählte Menge:</label>
+                    <% if(product.unitType === 'kg') { %>
+                        <select id="quantitySelect" onchange="updateDetailsTotal(<%= product.price %>)" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc; background: #FFF; color: #2B2B2B; font-size: 1rem; font-weight: bold; outline: none; font-family: 'Open Sans', sans-serif;" <%= (!product.available || product.stock <= 0) ? 'disabled' : '' %>>
+                            <option value="0.25">0,25 kg</option>
+                            <option value="0.5">0,5 kg</option>
+                            <option value="0.75">0,75 kg</option>
+                            <option value="1" selected>1 kg</option>
+                            <option value="1.5">1,5 kg</option>
+                            <option value="2">2 kg</option>
+                            <option value="3">3 kg</option>
+                            <option value="5">5 kg</option>
+                        </select>
+                    <% } else { %>
+                        <select id="quantitySelect" onchange="updateDetailsTotal(<%= product.price %>)" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc; background: #FFF; color: #2B2B2B; font-size: 1rem; font-weight: bold; outline: none; font-family: 'Open Sans', sans-serif;" <%= (!product.available || product.stock <= 0) ? 'disabled' : '' %>>
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                        </select>
+                    <% } %>
+                </div>
+                
+                <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed #ccc; padding-top: 15px;">
+                    <span style="font-weight: 600; color: #2B2B2B;">Gesamt:</span>
+                    <strong style="color: #1B5E20; font-size: 1.3rem;" id="detailsTotalPrice"><%= parseFloat(product.price).toFixed(2).replace('.', ',') %> €</strong>
+                </div>
+            </div>
+
+            <button class="btn btn-amazon" style="font-size: 1.1rem; padding: 1rem 2rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%;" onclick="addToCartFromDetailsMulti(<%= product.id %>, '<%= product.name.replace(/'/g, "\\'") %>', <%= parseFloat(product.price).toFixed(2) %>, '<%= product.unitType %>', '<%= product.unitName %>')" <%= (!product.available || product.stock <= 0) ? 'disabled' : '' %>>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                In den Warenkorb
+            </button>
+        </div>
+    </div>
+
+    <!-- Mini Cart Sidebar -->
+    <%- include('partials/minicart') %>
+
+    <%- include('partials/toast') %>
+
+    <script src="/js/product.js"></script>
+</body>
+</html>

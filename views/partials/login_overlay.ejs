@@ -1,0 +1,62 @@
+<!-- Login Overlay -->
+<div id="globalLoginOverlay" class="login-overlay">
+    <div class="login-dialog">
+        <button class="login-close-btn" onclick="document.getElementById('globalLoginOverlay').style.display='none'">&times;</button>
+        <div class="login-logo">Ö</div>
+        <h2 class="login-title">ÖkoMarkt Hamburg</h2>
+        <p class="login-subtitle">Bitte Anmelden oder Registrieren, um fortzufahren.</p>
+        
+        <!-- Tabs -->
+        <div class="login-tabs">
+            <button id="loginTabBtn" class="login-tab-btn active" onclick="toggleAuthTab('login')">
+                Anmelden
+            </button>
+            <button id="registerTabBtn" class="login-tab-btn inactive" onclick="toggleAuthTab('register')">
+                Registrieren
+            </button>
+        </div>
+        
+        <!-- Login Form Area -->
+        <div id="loginFormArea" style="display: block;">
+            <div class="login-form-group">
+                <label class="login-form-label">E-Mail-Adresse / Benutzername</label>
+                <input type="text" id="loginEmail" class="login-input" placeholder="beispiel@domain.de oder 'Admin'" onkeyup="if(event.key === 'Enter') handleLoginSubmit()">
+            </div>
+            
+            <div class="login-form-group last">
+                <label class="login-form-label">Passwort</label>
+                <input type="password" id="loginPassword" class="login-input" placeholder="Passwort eingeben" onkeyup="if(event.key === 'Enter') handleLoginSubmit()">
+            </div>
+            
+            <button class="btn btn-amazon" style="width: 100%;" onclick="handleLoginSubmit()">
+                Anmelden
+            </button>
+        </div>
+        
+        <!-- Register Form Area -->
+        <div id="registerFormArea" style="display: none;">
+            <div class="login-form-group">
+                <label class="login-form-label">Vollständiger Name</label>
+                <input type="text" id="registerName" class="login-input" placeholder="Max Mustermann" onkeyup="if(event.key === 'Enter') handleRegisterSubmit()">
+            </div>
+
+            <div class="login-form-group">
+                <label class="login-form-label">E-Mail-Adresse</label>
+                <input type="email" id="registerEmail" class="login-input" placeholder="beispiel@domain.de" onkeyup="if(event.key === 'Enter') handleRegisterSubmit()">
+            </div>
+            
+            <div class="login-form-group last">
+                <label class="login-form-label">Passwort erstellen</label>
+                <input type="password" id="registerPassword" class="login-input" placeholder="Mindestens 4 Zeichen" onkeyup="if(event.key === 'Enter') handleRegisterSubmit()">
+            </div>
+            
+            <button class="btn btn-amazon" style="width: 100%;" onclick="handleRegisterSubmit()">
+                Konto erstellen
+            </button>
+        </div>
+        
+        <div id="loginErrorMsg" class="login-error-msg"></div>
+    </div>
+</div>
+
+<script src="/js/login_overlay.js"></script>

@@ -1,0 +1,151 @@
+        .product-page-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 300px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .product-page-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .product-buy-box {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-page-container {
+                grid-template-columns: 1fr;
+            }
+            .product-buy-box {
+                grid-column: span 1;
+            }
+        }
+
+        .product-image-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .product-image-container > img#mainProdImage {
+            max-width: 100%;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            max-height: 600px;
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.2;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .product-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .product-price-large {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            font-weight: bold;
+            display: flex;
+            align-items: flex-start;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .product-price-currency {
+            font-size: 1rem;
+            margin-top: 0.3rem;
+            margin-left: 0.1rem;
+        }
+
+        .product-description-full {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .product-buy-box {
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-buy-box .product-price-large {
+            color: #1B5E20;
+        }
+
+        .product-buy-box .product-price-currency {
+            color: #4A4A4A;
+        }
+
+        .product-buy-box div {
+            color: #4A4A4A;
+        }
+
+        /* Buy Box text fix for detail page */
+.product-buy-box > div[style*="background: #FFFFFF"] * {
+    color: #2B2B2B !important;
+}
+.product-buy-box > div[style*="background: #FFFFFF"] strong {
+    color: #1B5E20 !important;
+}
+
+.stock-status {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .in-stock { color: #1B5E20; }
+        .out-of-stock { color: #d32f2f; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #FFFFFF;
+            background-color: #1B5E20;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            margin-left: 2rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .back-link:hover {
+            color: #FFFFFF;
+            background-color: #145A1F;
+            transform: translateY(-2px);
+        }

@@ -1,0 +1,252 @@
+        .cart-page-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .cart-page-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkout-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+        }
+
+        .checkout-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #2B2B2B;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(27, 94, 32, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background: var(--section-bg);
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2B2B2B;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            color: #1B5E20;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.5);
+            border-radius: 8px;
+            padding: 0.25rem;
+        }
+
+        .qty-btn {
+            background: #1B5E20;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #145A1F;
+        }
+
+        .qty-value {
+            font-weight: bold;
+            color: #2B2B2B;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: #b71c1c;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #4A4A4A;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(27, 94, 32, 0.2);
+            color: #1B5E20;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 600px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            color: #2B2B2B;
+            font-weight: bold;
+        }
+
+        .payment-card:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .payment-card.selected {
+            border-color: #1B5E20;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2);
+        }
+
+        .payment-card-icon {
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid #1B5E20;
+            background: rgba(255, 255, 255, 0.3);
+            color: #2B2B2B;
+            outline: none;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: #145A1F;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            color: #4A4A4A;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-amazon-large {
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.25rem;
+            background: var(--primary-color) !important;
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3) !important;
+            font-weight: 800;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-amazon-large:hover {
+            background: var(--primary-hover) !important;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.4) !important;
+        }

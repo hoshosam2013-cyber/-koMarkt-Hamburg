@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <%- include('partials/head_common') %>
+    <title>Mein Konto - ÖkoMarkt Hamburg</title>
+    <script src="/js/cart.js"></script>
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+
+    <!-- Simple Header -->
+    <header style="background-color: var(--bg-white); padding: 1rem 5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--primary-alpha-20); position: sticky; top: 0; z-index: 100;">
+        <div class="logo">
+            <a href="/" style="text-decoration: none;">ÖkoMarkt Hamburg</a>
+        </div>
+        <div>
+            <a href="/" class="btn-outline" style="text-decoration: none;">Zurück zum Shop</a>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <!-- Sidebar Navigation -->
+        <aside class="profile-sidebar">
+            <div class="profile-sidebar-card">
+                <div class="profile-user-header">
+                    <h2 id="sidebarUserName">Max Mustermann</h2>
+                    <p id="sidebarUserEmail">max@example.com</p>
+                </div>
+                <nav>
+                    <button class="profile-nav-btn active" onclick="switchTab('laufend', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg>
+                        Laufende Bestellungen
+                    </button>
+                    <button class="profile-nav-btn" onclick="switchTab('historie', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        Meine Bestellungen
+                    </button>
+                    <button class="profile-nav-btn" onclick="switchTab('daten', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Persönliche Daten
+                    </button>
+                    <button class="profile-nav-btn" onclick="switchTab('adressen', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Lieferadressen
+                    </button>
+                    <button class="profile-nav-btn" onclick="switchTab('zahlungen', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        Zahlungsmethoden
+                    </button>
+                    <button class="profile-nav-btn" style="color: #d32f2f;" onclick="sessionStorage.clear(); window.location.href='/';">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        Abmelden
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="profile-content">
+            
+            <!-- Laufende Bestellungen -->
+            <section id="laufend" class="profile-section active">
+                <h2>Laufende Bestellungen</h2>
+                <div id="laufendeBestellungenContainer">
+                    <p style="color: #666;">Lädt...</p>
+                </div>
+            </section>
+
+            <!-- Meine Bestellungen -->
+            <section id="historie" class="profile-section">
+                <h2>Meine Bestellungen</h2>
+                <div id="historieBestellungenContainer">
+                    <p style="color: #666;">Lädt...</p>
+                </div>
+            </section>
+
+            <!-- Persönliche Daten -->
+            <section id="daten" class="profile-section">
+                <h2>Persönliche Daten</h2>
+                <div style="max-width: 500px;">
+                    <div class="profile-form-group">
+                        <label>Vollständiger Name</label>
+                        <input type="text" id="profileNameInput" placeholder="Max Mustermann">
+                    </div>
+                    <div class="profile-form-group">
+                        <label>E-Mail Adresse</label>
+                        <input type="email" id="profileEmailInput" placeholder="max@example.com" disabled style="background-color: #f0f0f0;">
+                    </div>
+                    <div class="profile-form-group">
+                        <label>Telefonnummer</label>
+                        <input type="text" placeholder="+49 123 4567890">
+                    </div>
+                    
+                    <h3 style="margin-top: 30px; font-family: 'Montserrat', sans-serif;">Passwort ändern</h3>
+                    <div class="profile-form-group">
+                        <label>Altes Passwort</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <div class="profile-form-group">
+                        <label>Neues Passwort</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    
+                    <button class="btn-solid" style="margin-top: 10px;" onclick="showMockSuccess('Ihre persönlichen Daten wurden erfolgreich aktualisiert.')">Änderungen speichern</button>
+                </div>
+            </section>
+
+            <!-- Lieferadressen -->
+            <section id="adressen" class="profile-section">
+                <h2>Lieferadressen</h2>
+                
+                <div class="order-card" style="padding: 20px; display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <div class="status-badge success" style="margin-bottom: 8px;">Standard-Adresse</div>
+                        <h4 style="margin: 0 0 5px 0;">Max Mustermann</h4>
+                        <p style="margin: 0; color: #666; line-height: 1.5;">
+                            Musterstraße 123<br>
+                            20095 Hamburg<br>
+                            Deutschland
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-outline" style="padding: 6px 12px; font-size: 0.85rem;">Bearbeiten</button>
+                    </div>
+                </div>
+
+                <button class="btn-outline" style="display: flex; align-items: center; gap: 8px;" onclick="showMockSuccess('Adresseingabe geöffnet.')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Neue Adresse hinzufügen
+                </button>
+            </section>
+
+            <!-- Zahlungsmethoden -->
+            <section id="zahlungen" class="profile-section">
+                <h2>Zahlungsmethoden</h2>
+
+                <div class="order-card" style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 35px; background: #e0e0e0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #666;">Visa</div>
+                        <div>
+                            <h4 style="margin: 0 0 2px 0;">Visa ending in 4242</h4>
+                            <p style="margin: 0; color: #666; font-size: 0.85rem;">Expires 12/28</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn-outline" style="padding: 6px 12px; font-size: 0.85rem; border-color: #d32f2f; color: #d32f2f;">Entfernen</button>
+                    </div>
+                </div>
+
+                <div class="order-card" style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 35px; background: #003087; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #FFF; font-size: 0.7rem;">PayPal</div>
+                        <div>
+                            <h4 style="margin: 0 0 2px 0;">max@example.com</h4>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn-outline" style="padding: 6px 12px; font-size: 0.85rem; border-color: #d32f2f; color: #d32f2f;">Entfernen</button>
+                    </div>
+                </div>
+
+                <button class="btn-outline" style="display: flex; align-items: center; gap: 8px;" onclick="showMockSuccess('Zahlungsmethode hinzufügen')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Neue Zahlungsmethode hinzufügen
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+    <%- include('partials/toast') %>
+
+    <script src="/js/profile.js"></script>
+</body>
+</html>

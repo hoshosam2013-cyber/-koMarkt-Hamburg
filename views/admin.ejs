@@ -1,0 +1,188 @@
+<!-- 
+ Projektname: BioLaden Shop - ÖkoMarkt Hamburg
+ Auftragnehmer: Mahran Eddin Alghunim, Sebastian Esterlein 
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <%- include('partials/head_common') %>
+    <title>Admin Dashboard - ÖkoMarkt Hamburg</title>
+    <!-- NO EXTERNAL CDNS ALLOWED -->
+    <script>
+        (function() {
+            const role = sessionStorage.getItem('auth_role');
+            if (role !== 'admin') {
+                window.location.replace('/');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1 style="color: white;">Admin Dashboard</h1>
+        </div>
+        <a href="/" onclick="sessionStorage.clear();" class="btn" style="width: auto; margin-top: 0; padding: 0.5rem 1rem; text-decoration: none;">⬅ Abmelden & Zurück</a>
+    </header>
+
+    <div class="container admin-grid">
+        <!-- Text/CMS Management -->
+        <section class="admin-panel">
+            <h2>Texte bearbeiten (CMS)</h2>
+            <div class="admin-form">
+                <label>Slogan (Deckblatt):</label>
+                <input type="text" id="cmsSlogan" value="<%= cmsContent.slogan %>">
+                <label>Willkommenstext (Beschreibung):</label>
+                <textarea id="cmsDesc" rows="4"><%= cmsContent.description %></textarea>
+                <button class="btn btn-tertiary" onclick="updateCMS()">Inhalte Speichern</button>
+            </div>
+        </section>
+
+        <!-- Product Submissions -->
+        <section class="admin-panel" id="productFormSection">
+            <h2 id="formTitle">Neues Produkt anlegen</h2>
+            <div class="admin-form">
+                <input type="hidden" id="pId">
+                <input type="text" id="pName" placeholder="Produktname">
+                <textarea id="pDesc" placeholder="Produktbeschreibung (optional)" rows="3"></textarea>
+                <input type="number" step="0.01" id="pPrice" placeholder="Preis (€) pro Bündel">
+                <input type="number" id="pStock" placeholder="Lagerbestand">
+                <label style="font-size: 0.9rem; margin-top: 0.5rem; display: block; font-weight: bold;">Produktbilder (Max 10):</label>
+                <div id="imagePreviewContainer" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;"></div>
+                <input type="file" id="pImageFile" accept="image/*" multiple style="margin-bottom: 1rem;">
+                <input type="hidden" id="pImages" value="">
+                <label><input type="checkbox" id="pAvail" checked> Sofort Verfügbar</label>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn" onclick="saveProduct()">Produkt speichern</button>
+                    <button class="btn btn-tertiary" id="cancelEditBtn" onclick="cancelEdit()" style="display:none;">Bearbeiten abbrechen</button>
+                    <button type="button" class="btn" id="deleteProductBtn" onclick="deleteProduct()" style="display:none; background-color: #dc3545; color: white;">Produkt löschen</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory List -->
+        <section class="admin-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="margin: 0;">Lagerbestand (Übersicht)</h2>
+                <button id="masterEditBtn" onclick="toggleMasterEdit()" class="btn btn-tertiary" style="width: auto; padding: 0.5rem 1rem; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg id="masterEditIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    <svg id="masterSaveIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    <span id="masterEditText">Alle Bearbeiten</span>
+                </button>
+            </div>
+            <table id="inventoryTable">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Preis</th>
+                    <th>Gewicht/Stück</th>
+                    <th>Bestand</th>
+                    <th>Status</th>
+                </tr>
+                <% products.forEach(p => { %>
+                <tr class="product-row" data-id="<%= p.id %>">
+                    <td><%= p.id %></td>
+                    <td>
+                        <span class="display-val">
+                            <strong><%= p.name %></strong>
+                            <br>
+                            <a href="javascript:void(0)" onclick="startEdit(<%= p.id %>, `<%= p.name %>`, `<%= p.description || '' %>`, <%= p.price %>, <%= p.stock %>, <%= p.available %>, `<%= p.image || '' %>`, `<%= (p.extraImages || []).join(',') %>`)" style="font-size:0.85em; color:var(--primary-color);">✎ Bearbeiten</a>
+                            <a href="javascript:void(0)" onclick="deleteProductById(<%= p.id %>)" style="margin-left:8px; font-size:0.85em; color:#dc3545;">🗑️ Löschen</a>
+                        </span>
+                        <input type="text" class="edit-val" name="name" value="<%= p.name %>" style="display:none; width: 100%; padding: 4px; box-sizing: border-box;">
+                    </td>
+                    <td>
+                        <span class="display-val"><%= p.price %> €</span>
+                        <input type="number" step="0.01" class="edit-val" name="price" value="<%= p.price %>" style="display:none; width: 80px; padding: 4px; box-sizing: border-box;">
+                    </td>
+                    <td>Bündel</td>
+                    <td>
+                        <span class="display-val"><%= p.stock %></span>
+                        <input type="number" class="edit-val" name="stock" value="<%= p.stock %>" style="display:none; width: 60px; padding: 4px; box-sizing: border-box;">
+                    </td>
+                    <td>
+                        <span class="display-val"><%= p.available ? 'Aktiv' : 'Inaktiv' %></span>
+                        <input type="checkbox" class="edit-val" name="available" <%= p.available ? 'checked' : '' %> style="display:none;">
+                    </td>
+                </tr>
+                <% }) %>
+            </table>
+        </section>
+
+        <!-- Order List -->
+        <section class="admin-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="margin: 0;">Aktuelle Bestellungen</h2>
+                <select id="orderFilter" onchange="filterOrders()" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; font-weight: bold;">
+                    <option value="alle">Alle Bestellungen</option>
+                    <option value="in_bearbeitung">In Bearbeitung</option>
+                    <option value="abgeschlossen">Abgeschlossen</option>
+                </select>
+            </div>
+            <table id="ordersTable">
+                <tr>
+                    <th>Bestell-ID</th>
+                    <th>Artikel (Anzahl)</th>
+                    <th>Zielzeitpunkt & Info</th>
+                    <th>Umsatz</th>
+                    <th>Zahlart</th>
+                    <th>Status</th>
+                </tr>
+                <% if(orders.length === 0) { %>
+                    <tr id="emptyOrdersRow"><td colspan="6">Noch keine Bestellungen eingegangen.</td></tr>
+                <% } else { %>
+                    <% orders.forEach(o => { %>
+                    <tr class="order-row" id="order-row-<%= o.id %>" data-status="<%= o.status %>" style="<%= o.status === 'abgeschlossen' ? 'background-color: var(--primary-alpha-20);' : '' %>">
+                        <td><strong>#<%= o.id %></strong></td>
+                        <td>
+                            <% o.items.forEach(i => { %>
+                                <div>- <%= i.name %> (x<%= i.quantity %>)</div>
+                            <% }) %>
+                        </td>
+                        <td>
+                            <strong><%= o.deliveryWindow %></strong><br>
+                            <small style="color: var(--primary-alpha-60);"><%= new Date(o.date).toLocaleString('de-DE') %></small>
+                            <% if(o.notes) { %>
+                            <div style="margin-top: 4px; font-size: 0.8rem; background: var(--tertiary-color); color: var(--primary-color); padding: 2px 4px; border-radius: 2px;">Notiz: <%= o.notes %></div>
+                            <% } %>
+                        </td>
+                        <td><strong><%= o.total %> €</strong></td>
+                        <td><%= o.paymentMethod === 'bar' ? 'Barzahlung' : 'Online' %></td>
+                        <td id="order-status-td-<%= o.id %>">
+                            <select onchange="updateOrderStatus(<%= o.id %>, this.value)" style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-weight: bold; width: 100%; font-family: 'Open Sans', sans-serif;">
+                                <% const statuses = ['Bestellung erhalten', 'Wird vorbereitet', 'Unterwegs', 'In Zustellung', 'Zugestellt', 'Storniert', 'Rückerstattet', 'abgeschlossen']; %>
+                                <% statuses.forEach(s => { %>
+                                    <option value="<%= s %>" <%= (o.status === s || (!o.status && s === 'Bestellung erhalten')) ? 'selected' : '' %>><%= s %></option>
+                                <% }) %>
+                            </select>
+                        </td>
+                    </tr>
+                    <% }) %>
+                <% } %>
+            </table>
+        </section>
+
+        <!-- Delivery Windows -->
+        <section class="admin-panel">
+            <h2>Konfigurierte Lieferfenster</h2>
+            <form action="/admin/delivery-windows" method="POST">
+                <ul>
+                    <% deliveryWindows.forEach((w, i) => { %>
+                        <li style="margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                            <input type="hidden" name="windows[<%= i %>][id]" value="<%= w.id %>">
+                            <input type="text" name="windows[<%= i %>][window]" value="<%= w.window %>" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            <label style="display: flex; align-items: center; gap: 5px; margin: 0;">
+                                <input type="checkbox" name="windows[<%= i %>][active]" value="true" <%= w.active ? 'checked' : '' %>>
+                                Aktiviert
+                            </label>
+                        </li>
+                    <% }) %>
+                </ul>
+                <button type="submit" class="btn">Änderungen speichern</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="/js/admin.js?v=<%= Date.now() %>"></script>
+</body>
+</html>
